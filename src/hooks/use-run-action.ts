@@ -11,7 +11,12 @@ export function useRunAction() {
   const [pending, start] = useTransition();
   function run<T>(call: () => Promise<ActionResult<T>>, o: { success?: string; onOk?: (data: T) => void } = {}) {
     start(async () => {
-      const r = await call();
+      let r: ActionResult<T>;
+      try {
+        r = await call();
+      } catch {
+        return void toast.error("Could not reach the server. Please try again.");
+      }
       if (!r.ok) return void toast.error(r.error.message);
       if (o.success) toast.success(o.success);
       o.onOk?.(r.data);

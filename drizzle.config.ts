@@ -4,5 +4,5 @@ export default defineConfig({
   dialect: "sqlite",
   schema: "./src/server/db/schema.ts",
   out: "./drizzle",
-  dbCredentials: { url: process.env.DATABASE_URL ?? "./data/nexusflow.db" },
+  dbCredentials: { url: process.env.DATABASE_URL ?? "./data/sentinel.db" },
 });

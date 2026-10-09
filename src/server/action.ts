@@ -1,0 +1,45 @@
+import { unstable_rethrow } from "next/navigation";
+import { z } from "zod";
+import { AppError } from "@/server/errors";
+
+export type ActionError = {
+  code: AppError["code"] | "INTERNAL";
+  message: string;
+  fieldErrors?: Record<string, string[]>;
+};
+export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: ActionError };
+
+/** Callable as `action(input)` or as a useActionState action `action(prevState, formData)`. */
+export type Action<I, T> = {
+  (input: I): Promise<ActionResult<T>>;
+  (prevState: unknown, formData: FormData): Promise<ActionResult<T>>;
+};
+
+export function defineAction<S extends z.ZodType, T>(
+  schema: S,
+  handler: (input: z.output<S>) => Promise<T> | T,
+): Action<z.input<S>, T> {
+  const run = async (...args: unknown[]): Promise<ActionResult<T>> => {
+    try {
+      const last = args[args.length - 1];
+      const raw = last instanceof FormData ? Object.fromEntries(last.entries()) : last;
+      const parsed = schema.safeParse(raw ?? {});
+      if (!parsed.success) {
+        const { fieldErrors } = z.flattenError(parsed.error);
+        return {
+          ok: false,
+          error: { code: "VALIDATION", message: "Invalid input", fieldErrors: fieldErrors as Record<string, string[]> },
+        };
+      }
+      return { ok: true, data: await handler(parsed.data) };
+    } catch (e) {
+      unstable_rethrow(e); // redirect() / notFound() must propagate
+      if (e instanceof AppError) {
+        return { ok: false, error: { code: e.code, message: e.message, fieldErrors: e.fieldErrors } };
+      }
+      console.error("[action] unexpected error:", e instanceof Error ? e.name : typeof e);
+      return { ok: false, error: { code: "INTERNAL", message: "Something went wrong. Please try again." } };
+    }
+  };
+  return run as Action<z.input<S>, T>;
+}

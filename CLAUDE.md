@@ -5,7 +5,7 @@
 Sentinel: a local, single-user cybersecurity dashboard + incident manager for a fictional company, with simulated (seeded) events and a rule-based AI Security Analyst (optional local Ollama wording). Portfolio piece.
 
 ## Stack
-Next.js 16.4 (App Router, server actions) + React 19.3 + TypeScript; Tailwind 4 + shadcn/ui base-nova; SQLite via better-sqlite3 ^12 (NEVER 13.x) + Drizzle; zod 4; Vitest (in-memory SQLite) + Playwright (port 3100). No auth, no paid services.
+Next.js 16.4 (App Router, server actions) + React 19.3 + TypeScript; Tailwind 4 + shadcn/ui base-nova; SQLite via better-sqlite3 ^12 (NEVER 13.x) + Drizzle; zod 4; Vitest (in-memory SQLite) + Playwright (port 3107). No auth, no paid services.
 
 ## Commands
 dev: npm run dev
@@ -32,7 +32,14 @@ migrate: npm run db:migrate   (setup = migrate + seed, resets demo: npm run setu
 - Do not expose raw errors or stack traces to clients.
 
 ## Lessons learned (append-only)
+- 2026-10-09: better-sqlite3 stays ^12 (prebuilt on Windows); 13.x needs a compiler. npm 11 needs allowScripts for native deps (approve with `npm install-scripts approve <pkg>`).
+- 2026-10-09: `.env.example` must come after the secrets ignore block with `!.env.example` last.
+- 2026-10-09: base-nova uses `render={<Link/>}`, never `asChild`.
+- 2026-10-09: "use client" files export only components; shared constants live in plain modules.
+- 2026-10-09: derived numbers (score, counters, bands) come only from src/server/domain/security.ts.
+- 2026-10-09: write files with the Write tool, not shell heredocs (quotes broke a multi-file heredoc).
+- 2026-10-09: docs may cite only paths that exist.
 <!-- - YYYY-MM-DD: <rule> (why: <what went wrong>) -->
 
 ## Deeper docs
-- docs/architecture.md
+- none yet
