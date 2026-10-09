@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Atlas AI tokens: "Reading Room" (see DESIGN.md, the source of truth).
+ * Paper + ink neutrals, ONE accent (spruce) for action, focus and citations,
+ * ONE highlighter (marginalia amber) reserved for cited passages.
+ * Fonts come from next/font in src/app/layout.tsx:
+ *   IBM_Plex_Sans -> --font-plex-sans, Newsreader -> --font-newsreader, IBM_Plex_Mono -> --font-plex-mono
+ * Type scale (Tailwind steps only): xs 12 / sm 14 / base 16 / lg 18 / 2xl 24 / 3xl 30.
+ * Spacing: 4px grid (Tailwind 1/2/3/4/6/8/12/16). Radius: 0.5rem base.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-heading: var(--font-serif);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Atlas additions */
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-cite: var(--cite);
+  --color-cite-foreground: var(--cite-foreground);
+  --color-cite-border: var(--cite-border);
+  --color-agent-hr: var(--chart-4);
+  --color-agent-legal: var(--chart-3);
+  --color-agent-support: var(--chart-2);
+  --color-agent-technical: var(--chart-1);
+  --shadow-card: var(--elev-card);
+  --shadow-panel: var(--elev-panel);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+}
+
+/* Light: paper and ink. Contrast pairs verified in .pipeline/design.md. */
+:root {
+  --background: #f7f6f2;
+  --foreground: #1c1d1a;
+  --card: #fdfcfa;
+  --card-foreground: #1c1d1a;
+  --popover: #ffffff;
+  --popover-foreground: #1c1d1a;
+  --primary: #1e5a50;
+  --primary-foreground: #f7f6f2;
+  --secondary: #eeede7;
+  --secondary-foreground: #2a2b27;
+  --muted: #efeee8;
+  --muted-foreground: #5f6059;
+  --accent: #e6efec;
+  --accent-foreground: #174a42;
+  --destructive: #b3261e;
+  --success: #2f6b3a;
+  --warning: #8a5a00;
+  --border: #e2e0d8;
+  --input: #d6d4cb;
+  --ring: #1e5a50;
+  --chart-1: #2c7a6d;
+  --chart-2: #b7832f;
+  --chart-3: #4f6d8f;
+  --chart-4: #a65a44;
+  --chart-5: #7a7f5a;
+  --radius: 0.5rem;
+  --sidebar: #f0efe9;
+  --sidebar-foreground: #2e2f2a;
+  --sidebar-primary: #1e5a50;
+  --sidebar-primary-foreground: #f7f6f2;
+  --sidebar-accent: #e4e3db;
+  --sidebar-accent-foreground: #1c1d1a;
+  --sidebar-border: #e2e0d8;
+  --sidebar-ring: #1e5a50;
+  --highlight: #fbe7a6;
+  --highlight-foreground: #1c1d1a;
+  --cite: #e3eeea;
+  --cite-foreground: #174a42;
+  --cite-border: #bfd7cf;
+  --elev-card: 0 1px 0 0 rgb(28 29 26 / 0.04), 0 1px 2px rgb(28 29 26 / 0.04);
+  --elev-panel: -1px 0 0 0 var(--border), -12px 0 32px -16px rgb(28 29 26 / 0.12);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+}
+
+/* Dark: reading lamp. Warm charcoal, never blue-black. */
+.dark {
+  --background: #151614;
+  --foreground: #eceae3;
+  --card: #1c1d1b;
+  --card-foreground: #eceae3;
+  --popover: #222320;
+  --popover-foreground: #eceae3;
+  --primary: #6fc2b0;
+  --primary-foreground: #0f2a25;
+  --secondary: #262724;
+  --secondary-foreground: #eceae3;
+  --muted: #242522;
+  --muted-foreground: #a3a299;
+  --accent: #1f3430;
+  --accent-foreground: #b7e3d8;
+  --destructive: #f2867a;
+  --success: #8fcb98;
+  --warning: #e6b85c;
+  --border: #2e2f2b;
+  --input: #3a3b36;
+  --ring: #8ad4c3;
+  --chart-1: #6fc2b0;
+  --chart-2: #e0b060;
+  --chart-3: #8fa9cc;
+  --chart-4: #e08f78;
+  --chart-5: #b5ba8c;
+  --sidebar: #181917;
+  --sidebar-foreground: #d9d7cf;
+  --sidebar-primary: #6fc2b0;
+  --sidebar-primary-foreground: #0f2a25;
+  --sidebar-accent: #252623;
+  --sidebar-accent-foreground: #eceae3;
+  --sidebar-border: #2e2f2b;
+  --sidebar-ring: #8ad4c3;
+  --highlight: #4a3a10;
+  --highlight-foreground: #fbebc0;
+  --cite: #1e3531;
+  --cite-foreground: #b7e3d8;
+  --cite-border: #2f534c;
+  --elev-card: 0 0 0 1px rgb(255 255 255 / 0.02), 0 1px 2px rgb(0 0 0 / 0.3);
+  --elev-panel: -1px 0 0 0 var(--border), -16px 0 40px -16px rgb(0 0 0 / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+  /* Numbers in tables, KPIs and counters line up. */
+  td, .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Bordered surface for panels, tables and list groups (name kept from the shared shell). */
+@utility surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-card);
+}
+
+/* Ruled-paper backdrop for auth pages (name kept from the shared shell). */
+@utility bg-grid {
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 100% 32px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+}
+
+/* Long-form answer and summary text: serif, 18px, 68ch measure. */
+@utility answer-prose {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 68ch;
+  color: var(--foreground);
+  & > * + * { margin-top: 0.85em; }
+  & ul { list-style: disc; padding-left: 1.25em; }
+  & ol { list-style: decimal; padding-left: 1.25em; }
+  & li + li { margin-top: 0.3em; }
+  & strong { font-weight: 600; }
+  & h1, & h2, & h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-top: 1.4em; }
+  & code { font-family: var(--font-mono); font-size: 0.85em; background: var(--muted); padding: 0.1em 0.3em; border-radius: var(--radius-sm); }
+  & table { font-family: var(--font-sans); font-size: 0.875rem; border-collapse: collapse; width: 100%; }
+  & th, & td { border-bottom: 1px solid var(--border); padding: 0.4em 0.6em; text-align: left; }
+}
+
+/* Inline citation marker: a footnote tag, not a pill. */
+@utility cite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  padding: 0.0625rem 0.35rem;
+  margin-inline: 0.1rem;
+  vertical-align: baseline;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cite-border);
+  background: var(--cite);
+  color: var(--cite-foreground);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+  &:hover { border-color: var(--cite-foreground); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &[aria-current="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+}
+
+/* Cited passage in the source preview. */
+@utility mark-passage {
+  background: var(--highlight);
+  color: var(--highlight-foreground);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--highlight);
+  scroll-margin-block: 6rem;
+}
+
+/* Small uppercase mono label for metadata (page numbers, "Sources", mode badges). */
+@utility label-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
