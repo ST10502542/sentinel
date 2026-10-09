@@ -11,6 +11,23 @@ test("home shows the seeded KPIs and the simulated-data label", async ({ page })
   await expect(page.getByText("Simulated data").first()).toBeVisible();
 });
 
+test("feed lists 12 incidents with severity words and opens detail by click and keyboard", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("incident-row")).toHaveCount(12);
+  const rows = page.getByTestId("incident-row");
+  await expect(rows.filter({ hasText: "Multiple failed administrator logins" }).first()).toContainText("CRITICAL");
+  await expect(rows.filter({ hasText: "Suspicious IP connection detected" }).first()).toContainText("HIGH");
+  await expect(rows.filter({ hasText: "Outdated software detected" }).first()).toContainText("MEDIUM");
+  await rows.filter({ hasText: "Multiple failed administrator logins" }).first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/incidents\/1$/);
+
+  await page.goto("/");
+  const link = page.getByTestId("incident-row").first().getByRole("link");
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/incidents\/\d+$/);
+});
+
 test("theme toggle switches between dark and light", async ({ page }) => {
   await page.goto("/");
   const html = page.locator("html");

@@ -1,4 +1,4 @@
-import { count } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { db } from "@/server/db";
 import { device, event, incident } from "@/server/db/schema";
@@ -25,5 +25,15 @@ describe("seedDemo", () => {
 
   it("yields the fresh KPIs", () => {
     expect(getDashboard().kpis).toEqual({ score: 87, critical: 2, warnings: 7, devices: 143, events: 12482 });
+  });
+
+  it("contains the example incidents and 24 auth failures on incident 1", () => {
+    const rows = db.select().from(incident).all();
+    const has = (title: string, severity: string) => rows.some((r) => r.title === title && r.severity === severity);
+    expect(has("Multiple failed administrator logins", "critical")).toBe(true);
+    expect(has("Suspicious IP connection detected", "high")).toBe(true);
+    expect(has("Outdated software detected", "medium")).toBe(true);
+    const failures = db.select().from(event).where(and(eq(event.incidentId, 1), eq(event.kind, "auth_failure"))).all();
+    expect(failures).toHaveLength(24);
   });
 });

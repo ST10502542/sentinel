@@ -22,6 +22,14 @@ export default function Loading() {
           </div>
         ))}
       </div>
+      <div className="surface divide-y divide-border">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="flex min-h-14 items-center gap-4 px-4 py-3">
+            <Skeleton className="h-5 w-24" />
+            <Skeleton className="h-4 flex-1" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

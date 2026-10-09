@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    // A stray lockfile outside the repo makes Next guess the wrong root.
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

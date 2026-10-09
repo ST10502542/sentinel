@@ -1,0 +1,72 @@
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { EventHistory } from "@/components/app/event-history";
+import { SeverityBadge } from "@/components/app/severity-badge";
+import { StateBadge } from "@/components/app/state-badge";
+import { buttonVariants } from "@/components/ui/button";
+import { formatUtc } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { getIncident, parseIncidentId } from "@/server/services/incidents";
+
+export const dynamic = "force-dynamic";
+
+export default async function IncidentPage({ params }: PageProps<"/incidents/[id]">) {
+  const { id } = await params;
+  const n = parseIncidentId(id);
+  const d = n === null ? null : getIncident(n);
+  if (!d) notFound();
+
+  return (
+    <div className="space-y-4">
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <SeverityBadge severity={d.severity} />
+          <StateBadge state={d.state} testId="incident-state" />
+        </div>
+        <h1 className="text-2xl font-semibold break-words">{d.title}</h1>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-subtle tabular-nums">
+          <span>Detected {formatUtc(d.detectedAt)}</span>
+          <span className="h-3 w-px bg-border-strong" aria-hidden="true" />
+          <span data-testid="incident-updated">Last updated {formatUtc(d.updatedAt)}</span>
+        </p>
+      </header>
+
+      <section aria-labelledby="facts-title" className="surface p-4 sm:p-5">
+        <h2 id="facts-title" className="sr-only">
+          Incident facts
+        </h2>
+        <dl className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+          <dt className="label-meta">Affected device</dt>
+          <dd className="min-w-0">
+            <span className="data text-foreground">{d.device.hostname}</span>{" "}
+            <span className="text-xs text-muted-foreground">{d.device.kind}</span>
+          </dd>
+          <dt className="label-meta">Device IP</dt>
+          <dd data-testid="device-ip" className="data min-w-0 text-foreground">
+            {d.device.ip}
+          </dd>
+          {d.device.os ? (
+            <>
+              <dt className="label-meta">Operating system</dt>
+              <dd className="min-w-0 text-sm text-muted-foreground">{d.device.os}</dd>
+            </>
+          ) : null}
+          <dt className="label-meta">Incident IP</dt>
+          <dd data-testid="incident-ip" className="data min-w-0 text-foreground">
+            {d.ip}
+          </dd>
+          <dt className="label-meta">Timestamp</dt>
+          <dd className="data min-w-0 text-foreground">{formatUtc(d.detectedAt)}</dd>
+        </dl>
+      </section>
+
+      <EventHistory events={d.events} />
+
+      <Link href="/" className={cn(buttonVariants({ variant: "ghost" }), "gap-1.5")}>
+        <ArrowLeft aria-hidden="true" />
+        Back to dashboard
+      </Link>
+    </div>
+  );
+}
