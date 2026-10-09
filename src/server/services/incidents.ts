@@ -1,6 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/server/db";
 import { device, event, incident } from "@/server/db/schema";
+import { notFound } from "@/server/errors";
 import type { IncidentState, Severity } from "@/server/domain/security";
 
 export type IncidentDetail = {
@@ -48,4 +49,15 @@ export function getIncident(id: number): IncidentDetail | null {
     device: { id: d.id, hostname: d.hostname, kind: d.kind, ip: d.ip, os: d.os },
     events,
   };
+}
+
+/** One synchronous transaction: no event rows are touched, so Events Analysed never moves. */
+export function setIncidentState(id: number, state: IncidentState, now: number = Date.now()) {
+  return db.transaction((tx) => {
+    const row = tx.select({ state: incident.state, updatedAt: incident.updatedAt }).from(incident).where(eq(incident.id, id)).get();
+    if (!row) throw notFound();
+    if (row.state === state) return { id, state, updatedAt: row.updatedAt, changed: false };
+    tx.update(incident).set({ state, updatedAt: now }).where(eq(incident.id, id)).run();
+    return { id, state, updatedAt: now, changed: true };
+  });
 }

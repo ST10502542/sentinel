@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EventHistory } from "@/components/app/event-history";
 import { SeverityBadge } from "@/components/app/severity-badge";
+import { StateButtons } from "@/components/app/state-buttons";
 import { StateBadge } from "@/components/app/state-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { formatUtc } from "@/lib/format";
@@ -60,6 +61,8 @@ export default async function IncidentPage({ params }: PageProps<"/incidents/[id
           <dd className="data min-w-0 text-foreground">{formatUtc(d.detectedAt)}</dd>
         </dl>
       </section>
+
+      <StateButtons id={d.id} state={d.state} />
 
       <EventHistory events={d.events} />
 
