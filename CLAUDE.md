@@ -2,24 +2,25 @@
 <!-- Software Factory rulebook. Keep 100-300 lines. Every time an agent makes a surprising mistake, add the rule that would have prevented it. -->
 
 ## Product
-[one sentence: what this is and who it's for]
+Sentinel: a local, single-user cybersecurity dashboard + incident manager for a fictional company, with simulated (seeded) events and a rule-based AI Security Analyst (optional local Ollama wording). Portfolio piece.
 
 ## Stack
-[filled by the factory from .pipeline/stack.md]
+Next.js 16.4 (App Router, server actions) + React 19.3 + TypeScript; Tailwind 4 + shadcn/ui base-nova; SQLite via better-sqlite3 ^12 (NEVER 13.x) + Drizzle; zod 4; Vitest (in-memory SQLite) + Playwright (port 3100). No auth, no paid services.
 
 ## Commands
-dev: [ ]
-build: [ ]
-typecheck: [ ]
-lint: [ ]
-test: [ ]
-migrate: [ ]
+dev: npm run dev
+build: npm run build
+typecheck: npm run typecheck
+lint: npm run lint
+test: npm test   (e2e: npm run test:e2e)
+migrate: npm run db:migrate   (setup = migrate + seed, resets demo: npm run setup)
 
 ## Architecture rules
 - Business logic lives in services. API routes stay thin.
-- Backend dirs: [ ]   Frontend dirs: [ ]   Tests: [ ]
+- Backend dirs: src/server/**, scripts/**, drizzle/**   Frontend dirs: src/app/**, src/components/**, src/hooks/**, src/lib/**   Tests: tests/unit (backend), tests/e2e + tests/unit/format.test.ts (frontend)
+- Security rules (score, severity, counters) live ONLY in src/server/domain/security.ts. Frontend never imports @/server/db.
+- Home KPIs are computed from DB rows; fresh `npm run setup` must yield 87/100, 2, 7, 143, 12,482.
 - Reuse existing helpers before writing new ones.
-- Every query that touches user data is scoped by user/tenant id.
 - Store timestamps in UTC; convert at the edge.
 
 ## Do not
