@@ -39,7 +39,13 @@ migrate: npm run db:migrate   (setup = migrate + seed, resets demo: npm run setu
 - 2026-10-09: derived numbers (score, counters, bands) come only from src/server/domain/security.ts.
 - 2026-10-09: write files with the Write tool, not shell heredocs (quotes broke a multi-file heredoc).
 - 2026-10-09: docs may cite only paths that exist.
+- 2026-10-09: Tailwind 4: never pair `outline-none` with `focus-visible:outline-*`; it suppresses the focus outline (why: button lost its focus ring, caught in design audit).
+- 2026-10-09: UI code imports server code only via @/server/services/*, @/server/actions/* or @/server/domain/security.ts (why: page imported @/server/analyst directly).
+- 2026-10-09: set titles for missing resources in the page's generateMetadata; `metadata` in a nested route not-found.tsx (e.g. incidents/[id]/) is ignored in this Next version; the root not-found.tsx honours it. Assert titles in e2e.
+- 2026-10-09: README/doc commands must exist in package.json scripts.
+- 2026-10-09: Local AI may only reword facts: re-append state sentences deterministically and reject output that adds or drops numbers/IPs/hostnames (why: model dropped "resolved" and invented status).
+- 2026-10-09: e2e uses port 3107 (3100 collides with sibling apps). Never run a design-audit dev server and e2e at the same time: `next dev` holds a per-project lock.
 <!-- - YYYY-MM-DD: <rule> (why: <what went wrong>) -->
 
 ## Deeper docs
-- none yet
+- README.md (setup, scripts, architecture, security notes)

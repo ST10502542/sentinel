@@ -23,7 +23,7 @@ export function StateButtons({ id, state }: { id: number; state: IncidentState }
       <h2 id="resolution-title" className="label-meta">
         Resolution state
       </h2>
-      <div role="group" aria-label="Resolution state" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <div role="group" aria-label="Resolution state" className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_1fr]">
         {STATES.map((s) => {
           const current = s === state;
           const Icon = pending && clicked === s ? Loader2 : ICON[s];

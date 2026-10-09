@@ -12,5 +12,3 @@ export class AppError extends Error {
 }
 
 export const notFound = () => new AppError("NOT_FOUND", "Not found");
-export const validation = (fieldErrors: Record<string, string[]>, message = "Invalid input") =>
-  new AppError("VALIDATION", message, fieldErrors);

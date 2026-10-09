@@ -9,7 +9,7 @@ const sans = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "70
 const mono = Red_Hat_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-red-hat-mono" });
 
 export const metadata: Metadata = {
-  title: "Sentinel",
+  title: { default: "Sentinel", template: "%s · Sentinel" },
   description: "Simulated security operations dashboard for Northwind Dynamics.",
 };
 

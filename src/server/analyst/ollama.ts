@@ -4,14 +4,14 @@
 // Device names and event text inside the notes are untrusted (prompt injection): output is plain text, and rejected if it adds numbers or links.
 import { env } from "@/server/env";
 
-export const OLLAMA_TIMEOUT_MS = 15_000;
-export const MAX_RESPONSE_BYTES = 64 * 1024;
+const OLLAMA_TIMEOUT_MS = 15_000;
+const MAX_RESPONSE_BYTES = 64 * 1024;
 const MAX_OUT = 1500;
 const MAX_IN_FLIGHT = 2; // a local model serves ~1 request at a time; extra askers get the rule-based answer instead of queueing
 let inFlight = 0;
 
 /** Only talks to Ollama when explicitly configured (a model name is set) and not switched off. */
-export const ollamaEnabled = () => env.ASSISTANT_LLM !== "off" && env.OLLAMA_MODEL.trim() !== "";
+const ollamaEnabled = () => env.ASSISTANT_LLM !== "off" && env.OLLAMA_MODEL.trim() !== "";
 
 function endpoint(): string | null {
   try {
@@ -44,7 +44,7 @@ async function readCapped(res: Response): Promise<string | null> {
 
 const IP = /\b\d{1,3}(?:\.\d{1,3}){3}\b/g;
 const HOST = /\b[a-z0-9]+(?:-[a-z0-9]+)+\b/gi;
-const numbers =(s: string) => s.match(/\d+/g) ?? [];
+const numbers = (s: string) => s.match(/\d+/g) ?? [];
 
 export async function rephrase(lines: string[]): Promise<string | null> {
   if (!ollamaEnabled() || lines.length === 0) return null;

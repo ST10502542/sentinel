@@ -11,6 +11,17 @@ test("home shows the seeded KPIs and the simulated-data label", async ({ page })
   await expect(page.getByText("Simulated data").first()).toBeVisible();
 });
 
+test("page titles: home, incident detail, not-found", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Sentinel");
+  await page.goto("/incidents/1");
+  await expect(page).toHaveTitle("Multiple failed administrator logins · Sentinel");
+  await page.goto("/incidents/99999");
+  await expect(page).toHaveTitle("Incident not found · Sentinel");
+  await page.goto("/nope-xyz");
+  await expect(page).toHaveTitle("Page not found · Sentinel");
+});
+
 test("feed lists 12 incidents with severity words and opens detail by click and keyboard", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("incident-row")).toHaveCount(12);

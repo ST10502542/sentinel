@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -14,6 +15,12 @@ import { explainIncident } from "@/server/services/analyst";
 import { getIncident, parseIncidentId } from "@/server/services/incidents";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: PageProps<"/incidents/[id]">): Promise<Metadata> {
+  const n = parseIncidentId((await params).id);
+  const d = n === null ? null : getIncident(n);
+  return { title: d ? d.title : "Incident not found" };
+}
 
 export default async function IncidentPage({ params }: PageProps<"/incidents/[id]">) {
   const { id } = await params;
@@ -33,7 +40,7 @@ export default async function IncidentPage({ params }: PageProps<"/incidents/[id
         <h1 className="text-2xl font-semibold break-words">{d.title}</h1>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-subtle tabular-nums">
           <span>Detected {formatUtc(d.detectedAt)}</span>
-          <span className="h-3 w-px bg-border-strong" aria-hidden="true" />
+          <span className="hidden h-3 w-px bg-border-strong sm:block" aria-hidden="true" />
           <span data-testid="incident-updated">Last updated {formatUtc(d.updatedAt)}</span>
         </p>
       </header>
