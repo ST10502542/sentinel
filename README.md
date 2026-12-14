@@ -4,6 +4,12 @@ Sentinel is a simulated security operations (SOC) dashboard and incident manager
 
 ![Dashboard, dark theme](docs/screenshots/final-home-dark-1440.png)
 
+## Live demo
+
+https://ldi-sentinel.onrender.com
+
+It runs on a free Render instance, so the first load can take up to a minute while it wakes. The hosted demo is public on purpose: the data is simulated and resets each time the instance wakes. There is no login, so other visitors may change the same data you are looking at.
+
 ## Requirements
 
 - Node.js 24 (developed on 24.x) with npm 11.
