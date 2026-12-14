@@ -83,3 +83,7 @@ Sentinel is meant to run locally for one person. There is no login, so do not ex
 Mobile (360px):
 
 ![Home, dark, 360px](docs/screenshots/final-home-dark-360.png)
+
+## License
+
+See [LICENSE](LICENSE).
