@@ -86,4 +86,4 @@ Mobile (360px):
 
 ## License
 
-See [LICENSE](LICENSE).
+All rights reserved, view only. See [LICENSE](LICENSE).
